@@ -1,0 +1,89 @@
+Media Dataset Verifier: Checking Image, Audio And Video Dataset Files Against A Declared Contract, Version 0.1.0
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+Founder: D. R. Dison (https://www.linkedin.com/in/d-r-dison)
+
+ABSTRACT
+
+A media dataset is a folder of picture, sound and video files used to train or test a machine learning model.
+
+Files that cannot be decoded, or that have an unexpected sample rate (sound measurements per second), channel count or size, cause crashes or silent loss of quality.
+
+This paper announces media_dataset_verifier version 0.1.0, a small deterministic command-line program and Rust library that checks every file against a contract the user declares per kind of media and class folder, and reports bytes per class.
+
+THE PROBLEM
+
+A speech team may believe all its clips hold 16,000 samples per second while some hold 44,100.
+
+A file may carry an ending that says one format while its content is another.
+
+EXISTING WORK
+
+SemanticDog and check-media-integrity check that media files open and decode.
+
+MediaConch checks audiovisual files against written policies, and could perform many per-file property checks when combined with a script.
+
+In the pages read on 2026-12-24, no free tool was found that applies one contract per kind of media and class folder to a whole dataset, checks name endings against content, and reports bytes per class.
+
+The search was limited, and this is not a claim that no such tool exists.
+
+HOW THE TOOL WORKS
+
+The content of each file is identified from its first bytes, not from its name.
+
+Picture headers are read with the image library and sound headers with the Symphonia library.
+
+MP4 and Matroska files are read by small bounded readers that never allocate memory according to a size written in a file.
+
+Declared values are compared with measured values, and the rule with the deepest matching folder applies.
+
+A value that is declared but cannot be read makes the file unchecked, and an unchecked file fails the run unless the contract says otherwise.
+
+An optional full decode reads all data of pictures and sound.
+
+TESTING
+
+The default build passes 20 of 20 tests and the full build passes 22 of 22, including a test against local storage emulators.
+
+In a one-time sweep that is not part of the test suite, 151 healthy generated files gave no accusation under full decode, with 4 videos unchecked.
+
+In the same sweep all 453 copies cut to 50, 90 and 99 percent of their length were flagged, and 906 copies with a few bytes changed caused no crash.
+
+The files came mostly from one encoder, so these numbers do not show how the tool behaves on files from other software.
+
+WHAT WAS LEARNED
+
+Decoders accept more damage than expected: cut sound and picture files can decode without any error.
+
+Checking declared lengths and closing markers found cases the decoders accepted.
+
+Counting decoded sound measurements accused healthy AIFF files and was replaced by a check of declared block sizes.
+
+WHAT THE TOOL DOES NOT DO
+
+It does not judge quality, find duplicates or repair files.
+
+It reads video at header level only.
+
+It can miss a cut MP3 file that has no information tag.
+
+It was tested on Linux only and against cloud emulators only, and Google Cloud writing was not tested.
+
+AVAILABILITY
+
+The source is at https://github.com/ai-university-aiu/media-dataset-verifier under the Apache-2.0 license.
+
+REFERENCES
+
+• MediaArea. MediaConch. https://mediaarea.net/MediaConch
+
+• kytmanov. SemanticDog. https://github.com/kytmanov/semantic-dog
+
+• ftarlao. check-media-integrity. https://github.com/ftarlao/check-media-integrity
+
+• Project Symphonia. https://github.com/pdeljanov/Symphonia
+
+• image-rs. image. https://github.com/image-rs/image
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

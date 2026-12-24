@@ -1,0 +1,10 @@
+{
+  "exit_code": 1,
+  "violations": [
+    [
+      "speech/a.wav",
+      "decodable"
+    ]
+  ],
+  "unchecked": []
+}

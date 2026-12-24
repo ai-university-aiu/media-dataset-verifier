@@ -1,0 +1,10 @@
+{
+  "exit_code": 1,
+  "violations": [
+    [
+      "cats/a.jpg",
+      "extension_matches_content"
+    ]
+  ],
+  "unchecked": []
+}

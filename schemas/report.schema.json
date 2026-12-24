@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "media_dataset_verifier report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "counts",
+    "classes",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conforms",
+        "violates",
+        "unchecked",
+        "other"
+      ],
+      "properties": {
+        "conforms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "violates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "unchecked": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "other": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "class_folder",
+          "file_count",
+          "bytes",
+          "image_bytes",
+          "audio_bytes",
+          "video_bytes",
+          "other_bytes"
+        ],
+        "properties": {
+          "class_folder": {
+            "type": "string"
+          },
+          "file_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "image_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "audio_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "video_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "other_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "class_folder",
+          "bytes",
+          "status",
+          "measured",
+          "violations",
+          "notes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "class_folder": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "enum": [
+              "violates",
+              "unchecked"
+            ]
+          },
+          "content_type": {
+            "enum": [
+              "png",
+              "jpeg",
+              "gif",
+              "bmp",
+              "tiff",
+              "webp",
+              "wav",
+              "flac",
+              "mp3",
+              "ogg",
+              "aiff",
+              "mp4",
+              "quicktime",
+              "matroska",
+              "webm",
+              "avi",
+              "heic",
+              "avif",
+              "aac"
+            ]
+          },
+          "modality": {
+            "enum": [
+              "image",
+              "audio",
+              "video"
+            ]
+          },
+          "measured": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "width_pixels": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "height_pixels": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "channel_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "sample_rate_hertz": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "duration_seconds": {
+                "type": "number"
+              }
+            }
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "check",
+                "expected",
+                "found"
+              ],
+              "properties": {
+                "rule": {
+                  "type": "string"
+                },
+                "check": {
+                  "enum": [
+                    "decodable",
+                    "extension_matches_content",
+                    "content_type",
+                    "sample_rate_hertz",
+                    "channel_count",
+                    "resolution",
+                    "width_pixels",
+                    "height_pixels",
+                    "duration_seconds"
+                  ]
+                },
+                "expected": {
+                  "type": "string"
+                },
+                "found": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+schema_version = "1"
+
+[[rules]]
+name = "pictures"
+modality = "image"
+resolutions = ["64x48"]
