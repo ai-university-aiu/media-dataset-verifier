@@ -1,0 +1,7 @@
+schema_version = "1"
+
+[[rules]]
+name = "speech"
+modality = "audio"
+sample_rates_hertz = [16000]
+channel_counts = [1]

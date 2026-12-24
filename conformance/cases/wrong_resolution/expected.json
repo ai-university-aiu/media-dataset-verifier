@@ -1,0 +1,10 @@
+{
+  "exit_code": 1,
+  "violations": [
+    [
+      "a.png",
+      "resolution"
+    ]
+  ],
+  "unchecked": []
+}
