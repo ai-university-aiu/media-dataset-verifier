@@ -1,0 +1,27 @@
+Repository: media-dataset-verifier - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+No code, test, or measurement exists for media_dataset_verifier at the time of writing.
+
+DEFINITION OF DONE FOR VERSION 0.1.0
+
+• The three commands work on local folders with the exit codes of the Specification.
+
+• Every format listed in the Specification is tested with a generated file, or named here as untested.
+
+• All gates of the Refinement document pass.
+
+• This document is replaced by a new version with measured results and a platform matrix.
+
+PLATFORM MATRIX
+
+• Open source platforms: not yet tested.
+
+• Google Cloud: not yet tested.
+
+• Amazon Web Services: not yet tested.
+
+• Microsoft Azure: not yet tested.

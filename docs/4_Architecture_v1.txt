@@ -1,0 +1,61 @@
+Repository: media-dataset-verifier - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+The program is one Rust crate (a package of Rust code) holding a library and a command-line program.
+
+It shares no code with any other tool.
+
+MODULES
+
+• command_line: arguments, output and exit codes.
+
+• contract: the contract types, strict loading, validation and proposal.
+
+• content_sniffing: content type from the first bytes, and the allowed name endings.
+
+• media_reading: the picture and sound readers, built on the open source crates image and symphonia.
+
+• container_reading: the small bounded readers of MP4 boxes and Matroska elements.
+
+• verification: the rules, statuses, class totals and report.
+
+• storage: the boundary through which files are listed and read.
+
+• cloud_storage: the adapter for gs://, s3:// and abfss:// addresses, built only with the cloud_storage feature.
+
+• error_model: errors and their exit codes.
+
+BOUNDARIES
+
+The core judges files through two interfaces, a dataset source and a media prober, so that tests can replace either one.
+
+The core contains no vendor call.
+
+DATA FLOW
+
+The command line loads the contract, the source lists the entries in sorted order, each file is made available as a local file, the prober measures it, the verification core judges it, and the command line writes the report.
+
+CLOUD LOCATIONS
+
+An object in a cloud bucket is downloaded to a temporary file, one at a time, checked, and deleted.
+
+This costs network traffic equal to the size of the dataset; reading only the needed bytes of each object is left for a later version.
+
+Credentials come from the usual environment variables of each platform and are never written out.
+
+SAFETY
+
+• The contract is limited to one mebibyte, a picture decode to 512 mebibytes of memory, a dataset to one million files, and a cloud object to eight gibibytes.
+
+• Symbolic links are not followed.
+
+• Container readers never allocate memory according to a size written in a file.
+
+• An unexpected stop inside a decoder is caught and reported as damage.
+
+TECHNOLOGY
+
+Rust, Apache-2.0, using clap, serde, serde_json, toml, image and symphonia, with object_store and tokio only in cloud builds.
+
+Symphonia is licensed under the Mozilla Public License 2.0, which permits use from an Apache-2.0 program.

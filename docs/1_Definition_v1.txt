@@ -1,0 +1,113 @@
+Repository: media-dataset-verifier - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of media_dataset_verifier, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+media_dataset_verifier checks every image, audio and video file of a dataset folder against one contract that the user declares per kind of media and per class folder, and reports how many bytes each class holds.
+
+A dataset is a collection of files used to train or test a machine learning model.
+
+A contract is a written list of the properties each file must have, such as its sample rate (how many sound measurements it holds per second).
+
+A class folder is a first-level folder of the dataset, which usually holds the examples of one category.
+
+THE PROBLEM
+
+Some files in a media dataset cannot be decoded (turned back into pictures or sound), have the wrong sample rate, channel count or size, or carry a file name ending that does not match their content.
+
+These faults appear later as a crash in the middle of training, or as silent loss of quality.
+
+WHO FEELS THE PAIN
+
+• Data engineers.
+
+• Speech and vision teams.
+
+THE NAMED GAP
+
+No good existing free tool that was found applies one user-declared contract, chosen by kind of media and class folder, to every image, audio and video file of a dataset folder in one offline command that also flags contents contradicting the file name ending and reports bytes per class.
+
+The tool builds only that gap.
+
+WHAT IT IS
+
+• A small deterministic command-line program and Rust library with three commands, named check, report and init.
+
+• A reader of file headers (the first descriptive bytes of a file), with an optional full decode.
+
+WHAT IT IS NOT
+
+• It does not judge picture or sound quality.
+
+• It does not find duplicates.
+
+• It does not repair, convert, move or delete files.
+
+• It uses no statistics and no model.
+
+PRIOR-ART RECORD
+
+The recheck was made on 2026-12-24.
+
+Searches run:
+
+• validate audio image video dataset against declared sample rate channels resolution contract command line tool open source.
+
+• media file policy linter TOML rules check audio sample rate image size video codec folder exit code CI dataset lint.
+
+• MediaConch policy checker sample rate channels width height batch files open source.
+
+• crates.io dataset validator corrupt images wrong extension audio sample rate mismatch Rust CLI 2026.
+
+• SemanticDog media integrity checker; media contract validator ML dataset images audio video expected resolution sample rate YAML.
+
+Pages opened and read:
+
+• https://github.com/kytmanov/semantic-dog : MIT, checks that files open and decode, states no declared property rules; no release date shown.
+
+• https://mediaarea.net/MediaConch : BSD-2-Clause policy checker for audiovisual files.
+
+• https://mediaarea.net/MediaConch/Documentation/HowToUse : policy rules per stream type including audio and video, one policy applied to the files given; folder contracts and exit codes not described.
+
+• https://raw.githubusercontent.com/rogermsc/rendercheck/HEAD/README.md and docs/README.md : MIT, checks of rendered video and audio including width, height, sample rate and channels; image dimension rules not described.
+
+• https://github.com/ftarlao/check-media-integrity : GPL-3.0, decodes pictures, audio and video to find damage, no declared rules; date of last change not shown.
+
+• https://github.com/giacomopiccinini/rush : MIT, inspects and transforms media, no validation against a contract.
+
+Package index records read through their public data interfaces:
+
+• physlint 0.5.0, MIT, released 2026-11-16, robot learning datasets only.
+
+• datasetlint 0.0.2, MIT, released 2026-09-21, robotics dataset structure.
+
+• sonic-gate 0.1.4, MIT, released 2026-05-07, audio loudness, silence, duration and corruption.
+
+• cleanvision 0.3.7, Apache-2.0, released 2026-01-06, image quality issues only.
+
+• lecop 0.3.1, released 2026-11-16, robot datasets; audio_checker 0.1.0, released 2022-05-06, broken audio only.
+
+Failed loads: the web pages of physlint, datasetlint and sonic-gate on the Python package index, and one SemanticDog address that does not exist.
+
+VERDICT: PARTIAL.
+
+An honest note: MediaConch with a hand-written policy and a shell script could perform many of the per-file property checks.
+
+What it does not supply, as far as the pages read show, is a contract per class folder, the file name ending check, the refusal to pass unread formats, and the bytes per class report.
+
+The Owner may wish to weigh this.
+
+FAILURE MODES AND GUARDRAILS
+
+• A format with no reader is reported as unchecked, never as passed.
+
+• Files cut short behind a valid header are caught for certain only by the full decode option, which is slower and off by default.
+
+• The content of a file is identified from its first bytes, not from its name.
+
+RELATIONSHIP TO THE OTHER TOOLS
+
+canonical-transform-atlas lists data transforms and does not check dataset files, so there is no overlap.

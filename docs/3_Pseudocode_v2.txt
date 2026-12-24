@@ -1,0 +1,107 @@
+Repository: media-dataset-verifier - Version 2 - 2026-12-24
+
+PSEUDOCODE
+
+This document states the algorithms of media_dataset_verifier in English Readable Code (ERC), a structured English that translates mechanically into code.
+
+It carries no Purpose clauses because it holds no programming language code.
+
+Version 2 records the damage checks that testing showed were needed.
+
+THE COMMAND DISPATCHER
+
+Define a function called command_line_run with parameter arguments that performs the following operations:
+
+If the command name is equal to check, then call the function contract_load with the contract location and store the result in contract.
+
+Call the function verification_verify_dataset with the dataset source, the prober and contract and store the result in report.
+
+Write report in the asked format with control characters escaped in text, then return exit code zero if report passed, and otherwise return one.
+
+Else if the command name is equal to report, then call verification_verify_dataset without a contract, write the report as JSON, and return zero.
+
+Else call the function verification_propose_contract, write the result only if the output does not exist, and return zero.
+
+If any step returns a schema error, then return two; if it returns an unreadable error, then return three; if it fails unexpectedly, then return four.
+
+End the function definition.
+
+LOADING THE CONTRACT
+
+Define a function called contract_load with parameters name and bytes that performs the following operations:
+
+If there are more than one mebibyte of bytes, then return a schema error to the calling function.
+
+Parse the bytes as JSON if name ends in .json and otherwise as TOML, refusing unknown keys and repeated keys.
+
+For each rule in the rules, if a key does not apply to the modality, or a minimum exceeds its maximum, or a name or a modality and folder pair repeats, then return a schema error.
+
+Return the contract to the calling function.
+
+End the function definition.
+
+VERIFYING A DATASET
+
+Define a function called verification_verify_dataset with parameters source, prober and contract that performs the following operations:
+
+If the source holds no files, then return an unreadable error to the calling function.
+
+For each entry in the sorted entries, call the function verification_verify_file and add the bytes to the class of the entry.
+
+Set passed to true if no record violates, and either no record is unchecked or the contract only reports unchecked files.
+
+Return the report to the calling function.
+
+End the function definition.
+
+VERIFYING ONE FILE
+
+Define a function called verification_verify_file with parameters source, prober, contract and entry that performs the following operations:
+
+If entry is a symbolic link, then return an unchecked record to the calling function.
+
+Call the function content_sniffing_identify with the first bytes and store the result in content_type.
+
+If content_type is unknown, then return an other record if the name ending is not a media ending, and otherwise a record with a decodable violation.
+
+If the name ending does not allow content_type, then add an extension_matches_content violation.
+
+Probe the file with the prober, and if the probe says damaged, then add a decodable violation.
+
+Otherwise, find the rule of the probed modality with the longest folder that contains the file, and if there is none, then mark the record unchecked.
+
+For each property the rule declares, if the value is missing, then mark unchecked, and else if it does not match, then add a violation.
+
+Set the status to violates if there is a violation, else unchecked if marked, else conforms, and return the record.
+
+End the function definition.
+
+PROBING A FILE
+
+Define a function called media_reading_probe with parameters file, content_type and full_decode that performs the following operations:
+
+If content_type is a picture format, then read width, height and color channels from the header.
+
+If full_decode, then decode the pixels within a memory limit, and report damage if decoding fails or the closing marker of a JPEG, PNG or GIF file is missing.
+
+Else if content_type is WAV or AIFF, then report damage if a declared chunk runs past the end of the file.
+
+If content_type is MP3 and its information tag declares more bytes than the file holds, then report damage.
+
+For a sound format, read sample rate, channels and frame count, and if full_decode, then decode every packet.
+
+If full_decode and content_type is FLAC and fewer frames come out than declared, then report damage.
+
+If full_decode and content_type is Ogg and the last page is not whole and marked as the end, then report damage.
+
+If content_type is MP4 or QuickTime, then walk its boxes, reporting damage if a box does not fit or stray bytes follow the last box.
+
+If content_type is Matroska or WebM, then walk its elements, reporting damage if an element does not fit.
+
+If there is no reader, then report unsupported.
+
+If any reader stops unexpectedly, then report damage.
+
+Return the probe to the calling function.
+
+End the function definition.

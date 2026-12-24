@@ -1,0 +1,69 @@
+Repository: media-dataset-verifier - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built.
+
+MEASURED RESULTS
+
+All measurements were made on one Linux machine with Rust 1.96.0.
+
+• cargo test, default features: 20 tests, 20 passed.
+
+• cargo test --all-features with EMULATOR_TESTS=1: 22 tests, 22 passed.
+
+• Without that variable the emulator test only prints a skip note.
+
+• cargo clippy --all-targets --all-features: zero warnings.
+
+• A script found 963 lines of Rust and Python code needing a comment, and none without one carrying a Purpose clause.
+
+• The script checks that a comment with a Purpose clause sits above each line; it does not judge the wording.
+
+• Release builds with default and all features succeeded.
+
+A ONE-TIME DAMAGE SWEEP, NOT PART OF THE TEST SUITE
+
+151 healthy files were generated with ffmpeg in several formats, rates, channel counts and lengths.
+
+Under full decode 147 conformed, 4 videos were unchecked and none was accused.
+
+453 copies cut to 50, 90 and 99 percent of their length were all flagged.
+
+906 further copies with a few bytes changed caused no crash.
+
+These files came mostly from one encoder, so other software may produce files that behave differently.
+
+PLATFORM MATRIX
+
+• Open source platforms, local folders: tested on Linux; macOS and Windows untested.
+
+• Amazon Web Services: read, write and refusal to overwrite tested against the moto emulator only.
+
+• Microsoft Azure: read, write and refusal to overwrite tested against the Azurite emulator only.
+
+• Google Cloud: reading tested against the fake-gcs-server emulator only; writing is untested.
+
+• No real cloud was used.
+
+FORMATS
+
+Tested with generated files: PNG, JPEG, GIF, BMP, TIFF, WebP, WAV, FLAC, MP3, Ogg with Vorbis and Opus, AIFF, M4A, MP4, MOV, MKV, WebM and AVI (as unchecked).
+
+HEIC, AVIF and raw AAC are recognised from their first bytes but were not tested.
+
+NOT DONE
+
+• The known limits listed in the Refinement document remain.
+
+• Cloud objects are downloaded whole; reading only the needed bytes is left for later.
+
+• No client library in another language, no release, and no performance measurement on a large dataset.
+
+QUESTIONS FOR THE OWNER
+
+• Much of the per-file property checking could be scripted around the existing tool MediaConch; the default taken was to build the thin gap tool.
+
+• Unchecked files fail by default.
+
+• A full decode of video is not offered.

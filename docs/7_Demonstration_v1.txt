@@ -1,0 +1,27 @@
+Repository: media-dataset-verifier - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This document plans how the tool will be shown once it is built.
+
+THE STORY
+
+A speech team has a folder of audio clips, most at 16,000 samples per second and a few at 44,100.
+
+THE STEPS
+
+• Generate a few tiny clips, one of them at the wrong rate and one with a misleading name ending.
+
+• Run init on a clean copy to obtain a starting contract.
+
+• Run check with a contract that asks for 16,000 samples per second and one channel.
+
+• Show that the exit code is 1 and that each faulty file is named with the expected and found values.
+
+• Run report to show the bytes per class.
+
+• Repair the folder by removing the faulty files and show exit code 0.
+
+WHAT SUCCESS LOOKS LIKE
+
+A newcomer can read each finding and know which file to fix and why.

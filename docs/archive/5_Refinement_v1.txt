@@ -1,0 +1,47 @@
+Repository: media-dataset-verifier - Version 1 - 2026-12-24
+
+REFINEMENT
+
+This document states how the code is tested and improved, following test-driven development (TDD), where a test is written and seen to fail before the code that satisfies it.
+
+LONDON SCHOOL TESTS
+
+London School tests replace the neighbors of a unit with stand-ins (mocks) and check the conversation between them.
+
+• The verification core is tested with a stand-in dataset source and a stand-in prober.
+
+• The tests check that symbolic links and other files are never probed, and that the full decode setting reaches the prober.
+
+CHICAGO SCHOOL TESTS
+
+Chicago School tests use the real parts together and check the results.
+
+• Tiny media files generated for the tests are probed by the real readers.
+
+• The command line is run as a program and its exit codes are checked.
+
+PROPERTY TESTS
+
+• The sniffer and the container readers never stop unexpectedly on arbitrary bytes.
+
+• The same dataset gives the same report.
+
+CONFORMANCE CASES
+
+Each case is a small dataset, a contract and the expected findings, usable by a library in any language.
+
+GATES
+
+• All tests pass with default and all features.
+
+• The linter clippy reports zero warnings.
+
+• Every line of code carries its English Readable Code comment with a Purpose clause.
+
+• Emulators (local programs that imitate cloud storage) are used for cloud tests, never a real cloud.
+
+RISKS TO REFINE
+
+• Format coverage, especially video.
+
+• Lenient decoders that accept damaged data; each found case becomes a test.

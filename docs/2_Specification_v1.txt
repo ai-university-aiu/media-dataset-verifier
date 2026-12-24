@@ -1,0 +1,119 @@
+Repository: media-dataset-verifier - Version 1 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document of media_dataset_verifier.
+
+Version of the program: 0.1.0.
+
+COMMANDS
+
+• media_dataset_verifier check --dataset LOCATION --contract FILE, with the optional settings --format text or json, --output FILE and --full-decode.
+
+• media_dataset_verifier report --dataset LOCATION, with the optional setting --output FILE.
+
+• media_dataset_verifier init --dataset LOCATION --output FILE.
+
+The init command writes a starting contract from the values observed, and it never overwrites an existing file.
+
+A location is a local folder, or a gs:// (Google Cloud Storage), s3:// (Amazon Simple Storage Service) or abfss:// (Azure) address when the cloud_storage feature is built.
+
+EXIT CODES
+
+• 0 success.
+
+• 1 finding: at least one violation, or at least one unchecked file when the contract says they fail.
+
+• 2 configuration or schema error.
+
+• 3 unreadable input.
+
+• 4 internal error.
+
+CONTRACT
+
+The contract is written in TOML or in JavaScript Object Notation (JSON), chosen by the file name ending, and is at most one mebibyte (1,048,576 bytes).
+
+Unknown keys and repeated keys are refused.
+
+Top-level keys:
+
+• schema_version, which must be the text 1.
+
+• unchecked_files, either fail (the default) or report.
+
+• full_decode, true or false (the default).
+
+• rules, a list of at least one rule.
+
+Rule keys:
+
+• name, unique, and modality, one of image, audio or video.
+
+• folder, the folder the rule covers, written with forward slashes; empty means the whole dataset.
+
+• content_types, the allowed content types.
+
+• sample_rates_hertz, for audio.
+
+• channel_counts, for audio channels or picture color channels.
+
+• resolutions, texts such as 640x480, for image and video.
+
+• minimum_width_pixels, maximum_width_pixels, minimum_height_pixels and maximum_height_pixels, for image and video.
+
+• minimum_duration_seconds and maximum_duration_seconds, for audio and video.
+
+A key that does not apply to the modality of its rule is a schema error.
+
+The rule for a file is the rule of its modality with the longest folder that contains the file.
+
+Two rules may not share both modality and folder.
+
+FILE STATUSES
+
+• conforms: every declared property was read and matched.
+
+• violates: at least one check failed.
+
+• unchecked: the tool could not judge the file, because no reader exists, no rule covers it, a declared value could not be read, a full decode was asked for and is not available, or it is a symbolic link (a pointer to another file), which is not followed.
+
+• other: neither the name nor the content says it is media; it is counted and not judged.
+
+CHECKS
+
+• decodable: the header can be read, the declared sizes fit inside the file, and under full decode all the data can be decoded.
+
+• extension_matches_content: the file name ending agrees with the content.
+
+• content_type, sample_rate_hertz, channel_count, resolution, width_pixels, height_pixels, duration_seconds.
+
+FORMATS
+
+• Images: PNG, JPEG, GIF, BMP, TIFF and WebP.
+
+• Audio: WAV, FLAC, MP3, Ogg, AIFF and MP4 audio (M4A).
+
+• Video: MP4, QuickTime (MOV), Matroska (MKV) and WebM, read at header level only.
+
+• Recognised but unchecked: AVI, HEIC, AVIF and raw AAC.
+
+A full decode of video is not available, so under full decode a video file is unchecked unless it already violates a rule.
+
+REPORT
+
+The JSON report holds schema_version, passed, counts per status, one entry per class with file count and bytes by modality, and one entry per file that is not conforming.
+
+Files at the top of the dataset belong to the class named (root).
+
+Output is the same, byte for byte, for the same input.
+
+QUALITY REQUIREMENTS
+
+• No network access for local locations.
+
+• A damaged file must never stop the run or crash the program.
+
+• Runs on open source platforms, Google Cloud, Amazon Web Services and Microsoft Azure.
+
+• Every location setting accepts local, gs://, s3:// and abfss:// forms in a cloud build.
